@@ -1,0 +1,13 @@
+<input
+  type="text"
+  [(ngModel)]="title"
+  placeholder="Új feladat címe..."
+>
+
+<select [(ngModel)]="priority">
+  <option value="low">Alacsony</option>
+  <option value="medium">Közepes</option>
+  <option value="high">Magas</option>
+</select>
+
+<button (click)="addTask()">Hozzáadás</button>

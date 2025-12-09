@@ -1,0 +1,60 @@
+/* A fő konténer */
+.board {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+  padding: 10px;
+}
+
+/* Mobilon egy oszlop, nagy képernyőn 3 oszlop */
+@media (min-width: 900px) {
+  .board {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Oszlop stílus */
+.column {
+  background: #f5f5f5;
+  padding: 20px;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.column h2 {
+  margin-top: 0;
+  font-size: 24px;
+}
+
+/* Listák */
+ul {
+  list-style: disc;
+  padding-left: 20px;
+  margin: 0;
+}
+
+li {
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+/* Kereső */
+.search-box {
+  grid-column: 1 / -1; /* felső sorban teljes szélesség */
+}
+
+/* Priority badge színek */
+.priority-low {
+  color: green;
+  font-weight: bold;
+}
+
+.priority-medium {
+  color: orange;
+  font-weight: bold;
+}
+
+.priority-high {
+  color: red;
+  font-weight: bold;
+}
