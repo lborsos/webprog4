@@ -32,12 +32,16 @@ export class BoardComponent {
   this.tasksService.updateStatus(id, 'todo');
 }
 
+toDone(id: number) {
+  this.tasksService.updateStatus(id, 'done');
+}
+
 toInProgress(id: number) {
   this.tasksService.updateStatus(id, 'in-progress');
 }
 
-toDone(id: number) {
-  this.tasksService.updateStatus(id, 'done');
+deleteTask(id: number) {
+  this.tasksService.delete(id);
 }
 
 }

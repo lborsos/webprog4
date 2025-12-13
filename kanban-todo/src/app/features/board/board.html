@@ -1,24 +1,20 @@
 <div class="board">
 
   <div class="search-box">
-    <input
-      type="text"
-      [(ngModel)]="search"
-      placeholder="Keresés cím szerint..."
-    >
+    <input type="text" [(ngModel)]="search" placeholder="Keresés cím szerint...">
   </div>
 
   <div class="column">
     <h2>TODO</h2>
     <ul>
       <li *ngFor="let task of todoTasks | titleFilter: search">
-  {{ task.title }}
-  <span [appPriorityBadge]="task.priority">
-    ({{ task.priority }})
-  </span>
+        {{ task.title }}
+        <span [appPriorityBadge]="task.priority">
+          ({{ task.priority }})
+        </span>
 
-  <button (click)="toInProgress(task.id)">Start</button>
-</li>
+        <button (click)="toInProgress(task.id)">Start</button>
+      </li>
 
     </ul>
   </div>
@@ -27,14 +23,14 @@
     <h2>IN PROGRESS</h2>
     <ul>
       <li *ngFor="let task of inProgressTasks | titleFilter: search">
-  {{ task.title }}
-  <span [appPriorityBadge]="task.priority">
-    ({{ task.priority }})
-  </span>
+        {{ task.title }}
+        <span [appPriorityBadge]="task.priority">
+          ({{ task.priority }})
+        </span>
 
-  <button (click)="toTodo(task.id)">Back</button>
-  <button (click)="toDone(task.id)">Done</button>
-</li>
+        <button (click)="toTodo(task.id)">Back</button>
+        <button (click)="toDone(task.id)">Done</button>
+      </li>
 
     </ul>
   </div>
@@ -43,13 +39,15 @@
     <h2>DONE</h2>
     <ul>
       <li *ngFor="let task of doneTasks | titleFilter: search">
-  {{ task.title }}
-  <span [appPriorityBadge]="task.priority">
-    ({{ task.priority }})
-  </span>
+        {{ task.title }}
+        <span [appPriorityBadge]="task.priority">
+          ({{ task.priority }})
+        </span>
 
-  <button (click)="toInProgress(task.id)">Undo</button>
-</li>
+        <button (click)="toInProgress(task.id)">Undo</button>
+        <button (click)="deleteTask(task.id)">Delete</button>
+      </li>
+
 
     </ul>
   </div>
