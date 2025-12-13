@@ -14,4 +14,11 @@ export class TasksService {
   add(task: Task): void {
     this.tasks.push(task);
   }
+  updateStatus(id: number, status: 'todo' | 'in-progress' | 'done'): void {
+  const t = this.tasks.find(x => x.id === id);
+  if (!t) return;
+  t.status = status;
 }
+
+}
+

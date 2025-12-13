@@ -28,4 +28,16 @@ export class BoardComponent {
   get doneTasks() {
     return this.tasksService.getAll().filter(t => t.status === 'done');
   }
+  toTodo(id: number) {
+  this.tasksService.updateStatus(id, 'todo');
+}
+
+toInProgress(id: number) {
+  this.tasksService.updateStatus(id, 'in-progress');
+}
+
+toDone(id: number) {
+  this.tasksService.updateStatus(id, 'done');
+}
+
 }
